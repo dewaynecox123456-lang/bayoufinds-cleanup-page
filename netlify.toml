@@ -1,0 +1,24 @@
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[redirects]]
+  from = "/"
+  to = "/pages/windows-cleanup-tool/"
+  status = 301
+
+[[redirects]]
+  from = "/windows-cleanup-tool"
+  to = "/pages/windows-cleanup-tool/"
+  status = 301
